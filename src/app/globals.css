@@ -2,7 +2,12 @@
 
 :root {
   --background: #ffffff;
+  --background-translucent: #ffffff80;
   --foreground: #171717;
+  --c1: #eaeaea;
+  --c2: #e5e5e5;
+  --c3: #e0e0e0;
+
 }
 
 @theme inline {
@@ -12,15 +17,48 @@
   --font-mono: var(--font-geist-mono);
 }
 
+@layer components {
+  .folder::before {
+    background-image: radial-gradient(circle at 100% 100%, transparent var(--_size), var(--color-yellow-600) calc(var(--_size) + 1px));
+  }
+
+  .folder-front::before {
+    background-image: radial-gradient(circle at 100% 100%, transparent var(--_size), var(--color-yellow-400) calc(var(--_size) + 1px));
+  }
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
+    --background-translucent: #0a0a0ac7;
     --foreground: #ededed;
+    --c1: #050505;
+    --c2: #0a0a0a;
+    --c3: #0f0f0f;
   }
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  min-height: 100svh;
+  position: relative;
+
+  --s: 10vmax;
+  --_g: var(--c3) 0 120deg, #0000 0;
+  background-image:
+    conic-gradient(from -60deg at 50% calc(100%/3), var(--_g)),
+    conic-gradient(from 120deg at 50% calc(200%/3), var(--_g)),
+    conic-gradient(from 60deg at calc(200%/3), var(--c3) 60deg, var(--c2) 0 120deg, #0000 0),
+    conic-gradient(from 180deg at calc(100%/3), var(--c1) 60deg, var(--_g)),
+    linear-gradient(90deg, var(--c1) calc(100%/6), var(--c2) 0 50%, var(--c1) 0 calc(500%/6), var(--c2) 0);
+  background-size: calc(1.732*var(--s)) var(--s);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 50% 50%, transparent, var(--background-translucent) 35%, var(--background) 90%);
+  }
 }
