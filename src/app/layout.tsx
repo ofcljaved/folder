@@ -13,8 +13,14 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Folder - Interaction Animation",
-  description: "Interaction animations for folders",
+  title: "Interactive Folder Animation",
+  description: "A 3D interactive folder component with smooth animations, CSS transforms, and beautiful background gradients. Experience the magic of folder interactions with hover effects and dynamic file animations.",
+  keywords: ["folder", "animation", "3D", "CSS transforms", "interactive", "Next.js", "Tailwind CSS"],
+  openGraph: {
+    title: "Interactive Folder Animation",
+    description: "A 3D interactive folder component with smooth animations and beautiful gradients",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
