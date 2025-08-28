@@ -25,12 +25,31 @@
   .folder-front::before {
     background-image: radial-gradient(circle at 100% 100%, transparent var(--_size), var(--color-yellow-400) calc(var(--_size) + 1px));
   }
+
+  .threed:hover {
+    /*.threed {*/
+    transform: perspective(1000px) rotate3d(0, 1, 0, 25deg);
+  }
+
+  .threed:hover .threed-front {
+    transform: perspective(12000px) rotate3d(1, 0, 0, -55deg);
+  }
+
+  .threed:hover .threed-file {
+    --deg: calc(var(--factor) * -10deg);
+    transform: perspective(12000px) rotate3d(1, 0, 0, var(--deg));
+  }
+
+  .threed:hover .threed-file:hover {
+    --lift: calc(-40px - (var(--factor) * 5px));
+    transform: perspective(12000px) rotate3d(1, 0, 0, var(--deg)) translateY(var(--lift));
+  }
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
-    --background-translucent: #0a0a0ac7;
+    --background-translucent: #0a0a0a4d;
     --foreground: #ededed;
     --c1: #050505;
     --c2: #0a0a0a;
